@@ -1,5 +1,5 @@
 --- REST availability
-
+{"resourceId":"4119-R1","capacity":4139,"available":4135}
 --- SOAP request
 <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:r="http://scm4119.example.com/rental">
   <soapenv:Body>
@@ -8,7 +8,7 @@
 </soapenv:Envelope>
 
 --- SOAP response
-<?xml version="1.0" encoding="utf-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"><soapenv:Body><r:GetAvailabilityResponse xmlns:r="http://scm4119.example.com/rental"><r:resourceId>4119-R1</r:resourceId><r:capacity>4139</r:capacity><r:available>4139</r:available></r:GetAvailabilityResponse></soapenv:Body></soapenv:Envelope>
+<?xml version="1.0" encoding="utf-8"?><soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"><soapenv:Body><r:GetAvailabilityResponse xmlns:r="http://scm4119.example.com/rental"><r:resourceId>4119-R1</r:resourceId><r:capacity>4139</r:capacity><r:available>4135</r:available></r:GetAvailabilityResponse></soapenv:Body></soapenv:Envelope>
 --- SOAP Fault request
 <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:r="http://scm4119.example.com/rental">
   <soapenv:Body>
@@ -19,7 +19,7 @@
 --- SOAP Fault response
 HTTP/1.1 500 Internal Server Error
 Content-Type: text/xml; charset=utf-8
-Date: Sun, 20 Dec 2026 20:08:01 GMT
+Date: Sun, 20 Dec 2026 20:14:22 GMT
 Server: Kestrel
 Transfer-Encoding: chunked
 
