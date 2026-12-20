@@ -4,7 +4,9 @@ cd "$(dirname "$0")/.."
 mkdir -p logs
 LOG=logs/pipeline-$(date +%Y%m%d-%H%M%S).log
 exec > >(tee -a "$LOG") 2>&1
-source ~/.scm-secret
+[ -f ~/.scm-secret ] && source ~/.scm-secret
+: "${JWT_SECRET:?JWT_SECRET not set (source ~/.scm-secret or provide it from Jenkins)}"
+export JWT_SECRET
 VERSION=1.0.0
 echo "== commit: $(git rev-parse --short HEAD 2>/dev/null || echo none)"
 
