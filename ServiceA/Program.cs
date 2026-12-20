@@ -1,3 +1,5 @@
+using System.Text.Json.Nodes;
+using Microsoft.OpenApi;
 using System.Net.WebSockets;
 using System.Text;
 using System.Text.Json;
@@ -43,7 +45,67 @@ var capacityUrl = Environment.GetEnvironmentVariable("CAPACITY_GRPC_URL") ?? "ht
 builder.Services.AddGrpcClient<CapacityService.CapacityServiceClient>(o => o.Address = new Uri(capacityUrl));
 builder.Services.AddSingleton<RentalService>();
 builder.Services.AddSingleton<WebSocketHub>();
-builder.Services.AddOpenApi();
+builder.Services.AddOpenApi(o => o.AddDocumentTransformer((doc, ctx, ct) =>
+{
+    static OpenApiResponse R(string d, string json) => new()
+    {
+        Description = d,
+        Content = new Dictionary<string, OpenApiMediaType>
+        {
+            ["application/json"] = new OpenApiMediaType { Example = JsonNode.Parse(json) }
+        }
+    };
+    const string reqJson = "{\"resourceId\":\"4119-R1\",\"customerName\":\"Ahmed\",\"quantity\":3,\"days\":2}";
+    const string rentalJson = "{\"id\":\"1\",\"resourceId\":\"4119-R1\",\"customerName\":\"Ahmed\",\"quantity\":3,\"days\":2,\"credits\":6,\"status\":\"Active\"}";
+    foreach (var (path, item) in doc.Paths)
+    {
+        if (item.Operations is null) continue;
+        foreach (var (method, op) in item.Operations)
+        {
+            var m = method.ToString().ToUpperInvariant();
+            if (op.RequestBody?.Content is { } rc && rc.TryGetValue("application/json", out var mt))
+                mt.Example = JsonNode.Parse(reqJson);
+            op.Responses ??= new OpenApiResponses();
+            op.Responses["401"] = new OpenApiResponse { Description = "Missing, invalid or expired JWT" };
+            if (path == "/api/rentals" && m == "POST")
+            {
+                op.Responses["201"] = R("Rental created (credits = quantity x days)", rentalJson);
+                op.Responses["400"] = R("Validation error: days must be 1 to 4, quantity at least 1, customer required", "{\"error\":\"days must be between 1 and 4\"}");
+                op.Responses["404"] = R("Unknown resource", "{\"error\":\"unknown resource id\"}");
+                op.Responses["409"] = R("Insufficient capacity, state unchanged", "{\"error\":\"insufficient capacity\"}");
+                op.Responses["503"] = R("Capacity service (gRPC) unavailable", "{\"error\":\"capacity service unavailable\"}");
+            }
+            else if (path == "/api/rentals/{id}" && m == "GET")
+            {
+                op.Responses["200"] = R("Rental found", rentalJson);
+                op.Responses["404"] = R("Rental not found", "{\"error\":\"rental not found\"}");
+            }
+            else if (path == "/api/rentals/{id}" && m == "PUT")
+            {
+                op.Responses["200"] = R("Rental updated (admin only)", "{\"id\":\"1\",\"resourceId\":\"4119-R1\",\"customerName\":\"Ahmed\",\"quantity\":2,\"days\":2,\"credits\":4,\"status\":\"Active\"}");
+                op.Responses["403"] = new OpenApiResponse { Description = "Valid token without admin role" };
+                op.Responses["404"] = R("Rental not found", "{\"error\":\"rental not found\"}");
+            }
+            else if (path == "/api/rentals/{id}" && m == "DELETE")
+            {
+                op.Responses["204"] = new OpenApiResponse { Description = "Rental cancelled and capacity released (admin only)" };
+                op.Responses["403"] = new OpenApiResponse { Description = "Valid token without admin role" };
+                op.Responses["409"] = R("Already cancelled, no duplicate release", "{\"error\":\"rental already cancelled\"}");
+            }
+            else if (path == "/api/resources/{id}/availability" && m == "GET")
+            {
+                op.Responses["200"] = R("Current availability from Service B", "{\"resourceId\":\"4119-R1\",\"capacity\":4139,\"available\":4133}");
+                op.Responses["404"] = R("Unknown resource", "{\"error\":\"unknown resource id\"}");
+            }
+            else if (path == "/api/reset" && m == "POST")
+            {
+                op.Responses["200"] = R("Initial data restored (admin only)", "{\"message\":\"data reset\"}");
+                op.Responses["403"] = new OpenApiResponse { Description = "Valid token without admin role" };
+            }
+        }
+    }
+    return Task.CompletedTask;
+}));
 
 var app = builder.Build();
 

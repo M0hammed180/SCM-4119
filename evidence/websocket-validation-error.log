@@ -1,2 +1,1 @@
-connected
-<- {"type":"error","message":"unknown resource id"}
+connection failed: The server returned status code '401' when status code '101' was expected.
