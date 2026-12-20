@@ -1,0 +1,5 @@
+connected
+<- {"type":"subscribed","resourceId":"4119-R1"}
+<- {"type":"event","transactionId":"1","resourceId":"4119-R1","eventType":"Created","remainingCapacity":4133}
+<- {"type":"event","transactionId":"1","resourceId":"4119-R1","eventType":"Updated","remainingCapacity":4135}
+<- {"type":"event","transactionId":"1","resourceId":"4119-R1","eventType":"Cancelled","remainingCapacity":4139}

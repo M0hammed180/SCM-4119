@@ -1,0 +1,42 @@
+== Reset and initial state
+PASS: reset (admin)
+PASS: initial capacity 4139
+== REST CRUD
+PASS: create 3x2 -> 201
+PASS: available 4133 after create
+PASS: get by id
+PASS: get unknown id -> 404
+PASS: update (admin) -> 200
+PASS: available 4135 after update
+== Business rule boundaries
+PASS: days=0 rejected
+PASS: days=5 rejected
+PASS: quantity=0 rejected
+PASS: missing customer rejected
+PASS: days=1 accepted
+PASS: days=4 accepted
+PASS: unknown resource -> 404
+PASS: state after rejected requests (4139-4-1-4=4130)
+== Insufficient capacity (state unchanged)
+PASS: huge quantity -> 409
+PASS: state unchanged after 409
+== Cancel and no duplicate release
+PASS: delete by user -> 403
+PASS: delete by admin -> 204
+PASS: available 4134 after cancel
+PASS: second delete -> 409
+PASS: no duplicate release (still 4134)
+== JWT
+PASS: no token -> 401
+PASS: bad token -> 401
+PASS: expired token -> 401
+PASS: user PUT -> 403
+== SOAP
+PASS: SOAP available equals REST
+PASS: SOAP fault for bad resource
+== gRPC failure (only if a container named service-b exists)
+PASS: B down -> 503, no success
+PASS: reset after B restart
+PASS: state restored 4139
+
+RESULT: 32 passed, 0 failed

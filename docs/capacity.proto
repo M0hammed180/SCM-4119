@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+option csharp_namespace = "ServiceB.Grpc";
+package capacity;
+
+service CapacityService {
+  rpc GetAvailability (GetRequest) returns (CapacityReply);
+  rpc Reserve (ReserveRequest) returns (CapacityReply);
+  rpc Adjust (AdjustRequest) returns (CapacityReply);
+  rpc Release (ReleaseRequest) returns (CapacityReply);
+  rpc Reset (ResetRequest) returns (ResetReply);
+}
+
+message GetRequest {
+  string resource_id = 1;
+}
+
+message ReserveRequest {
+  string transaction_id = 1;
+  string resource_id = 2;
+  int32 credits = 3;
+}
+
+message AdjustRequest {
+  string transaction_id = 1;
+  int32 new_credits = 2;
+}
+
+message ReleaseRequest {
+  string transaction_id = 1;
+}
+
+message ResetRequest {}
+
+message CapacityReply {
+  string resource_id = 1;
+  int32 capacity = 2;
+  int32 available = 3;
+}
+
+message ResetReply {
+  int32 resources_count = 1;
+}

@@ -1,0 +1,184 @@
+== commit: 0d83c18
+== 1/5 build
+  Determining projects to restore...
+/Users/mohamed/Desktop/SCM-4119/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/Users/mohamed/Desktop/SCM-4119/SCM.slnx]
+  All projects are up-to-date for restore.
+/Users/mohamed/Desktop/SCM-4119/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+  WsClient -> /Users/mohamed/Desktop/SCM-4119/WsClient/bin/Release/net10.0/WsClient.dll
+  ServiceB -> /Users/mohamed/Desktop/SCM-4119/ServiceB/bin/Release/net10.0/ServiceB.dll
+  ServiceA -> /Users/mohamed/Desktop/SCM-4119/ServiceA/bin/Release/net10.0/ServiceA.dll
+
+Build succeeded.
+
+/Users/mohamed/Desktop/SCM-4119/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg [/Users/mohamed/Desktop/SCM-4119/SCM.slnx]
+/Users/mohamed/Desktop/SCM-4119/ServiceA/ServiceA.csproj : warning NU1903: Package 'Microsoft.Bcl.Cryptography' 10.0.2 has a known high severity vulnerability, https://github.com/advisories/GHSA-jhxf-6qff-p2jg
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:06.32
+== 2/5 tests (local services)
+== Reset and initial state
+PASS: reset (admin)
+PASS: initial capacity 4139
+== REST CRUD
+PASS: create 3x2 -> 201
+PASS: available 4133 after create
+PASS: get by id
+PASS: get unknown id -> 404
+PASS: update (admin) -> 200
+PASS: available 4135 after update
+== Business rule boundaries
+PASS: days=0 rejected
+PASS: days=5 rejected
+PASS: quantity=0 rejected
+PASS: missing customer rejected
+PASS: days=1 accepted
+PASS: days=4 accepted
+PASS: unknown resource -> 404
+PASS: state after rejected requests (4139-4-1-4=4130)
+== Insufficient capacity (state unchanged)
+PASS: huge quantity -> 409
+PASS: state unchanged after 409
+== Cancel and no duplicate release
+PASS: delete by user -> 403
+PASS: delete by admin -> 204
+PASS: available 4134 after cancel
+PASS: second delete -> 409
+PASS: no duplicate release (still 4134)
+== JWT
+PASS: no token -> 401
+PASS: bad token -> 401
+PASS: expired token -> 401
+PASS: user PUT -> 403
+== SOAP
+PASS: SOAP available equals REST
+PASS: SOAP fault for bad resource
+== gRPC failure (only if a container named service-b exists)
+SKIP (service-b container not running)
+
+RESULT: 29 passed, 0 failed
+== 3/5 build images
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 369B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#2 DONE 1.5s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#3 DONE 1.5s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 68B 0.0s done
+#4 DONE 0.0s
+
+#5 [build 1/5] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+#5 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 10.01kB 0.0s done
+#7 DONE 0.0s
+
+#8 [build 3/5] COPY assignment-config.json ./
+#8 CACHED
+
+#9 [build 4/5] COPY ServiceB/ ServiceB/
+#9 CACHED
+
+#10 [build 5/5] RUN dotnet publish ServiceB/ServiceB.csproj -c Release -o /app
+#10 CACHED
+
+#11 [stage-1 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [build 2/5] WORKDIR /src
+#12 CACHED
+
+#13 [stage-1 3/3] COPY --from=build /app .
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:6e57c0bbe110c3add8ae72cff3eff966286a7a262911386b33b87d0938f173f8 done
+#14 exporting config sha256:1e10d0ce5e56f4d5971205a54dba0f0b8071ac8681a03760d24fceb0320969fd done
+#14 exporting attestation manifest sha256:46795f10faea4f0dcb217804465b44578d9dda3ba559fca1845fe8ec6fc1e5ca 0.0s done
+#14 exporting manifest list sha256:ef40e5266ef90eb6ef807fe97662a4345f8cff2ad0c0120e65dc241dc5ecc67e 0.0s done
+#14 naming to docker.io/library/scm-4119-service-b:1.0.0
+#14 naming to docker.io/library/scm-4119-service-b:1.0.0 done
+#14 unpacking to docker.io/library/scm-4119-service-b:1.0.0 0.0s done
+#14 DONE 0.2s
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 338B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for mcr.microsoft.com/dotnet/aspnet:10.0
+#2 DONE 0.3s
+
+#3 [internal] load metadata for mcr.microsoft.com/dotnet/sdk:10.0
+#3 DONE 0.3s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 68B done
+#4 DONE 0.0s
+
+#5 [build 1/4] FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e
+#5 resolve mcr.microsoft.com/dotnet/sdk:10.0@sha256:75e4e163eab3277548a21815b44d3ac4aef3ecfd86150ab7543ba9074555dc2e 0.0s done
+#5 DONE 0.0s
+
+#6 [stage-1 1/3] FROM mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4
+#6 resolve mcr.microsoft.com/dotnet/aspnet:10.0@sha256:48d998547a4ababd526e52f9d11420393ca8671648025978813ec7f46feae8b4 0.0s done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 22.63kB 0.0s done
+#7 DONE 0.0s
+
+#8 [stage-1 2/3] WORKDIR /app
+#8 CACHED
+
+#9 [build 2/4] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/4] COPY ServiceA/ ServiceA/
+#10 CACHED
+
+#11 [build 4/4] RUN dotnet publish ServiceA/ServiceA.csproj -c Release -o /app
+#11 CACHED
+
+#12 [stage-1 3/3] COPY --from=build /app .
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:678cb4bbc41f589fc40a4f53c9ca57725910e43ce321bf2147bf5838d0376951 done
+#13 exporting config sha256:abf3948261a6913caf634423adb4638e5eebdc543741ad9ea19c99e03806e686 done
+#13 exporting attestation manifest sha256:9c257c64ab859f587e01470ffbe3bb4061ff895bc4d89ff9ff9d28c7c444c8a3 0.0s done
+#13 exporting manifest list sha256:071ed1be864e4a0f99c6b6fc69304f6c6b7a9dd61bc935d28622d1b3e5ee2117 0.0s done
+#13 naming to docker.io/library/scm-4119-service-a:1.0.0 done
+#13 unpacking to docker.io/library/scm-4119-service-a:1.0.0 done
+#13 DONE 0.1s
+== 4/5 load images
+docker-desktop cluster uses local images, nothing to load
+== 5/5 deploy
+namespace/scm-4119 created
+secret/scm-secrets created
+deployment.apps/service-b created
+service/service-b created
+deployment.apps/service-a created
+service/service-a created
+Waiting for deployment "service-b" rollout to finish: 0 of 1 updated replicas are available...
+deployment "service-b" successfully rolled out
+deployment "service-a" successfully rolled out
+NAME                         READY   STATUS    RESTARTS   AGE
+service-a-79c56f6ccc-ddn8l   1/1     Running   0          8s
+service-b-68c5665994-f5qsd   1/1     Running   0          8s
+PIPELINE SUCCESS

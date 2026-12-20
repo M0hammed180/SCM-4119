@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions name="RentalService"
+  targetNamespace="http://scm4119.example.com/rental"
+  xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+  xmlns:tns="http://scm4119.example.com/rental">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://scm4119.example.com/rental" elementFormDefault="qualified">
+      <xsd:element name="GetAvailability">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="resourceId" type="xsd:string"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetAvailabilityResponse">
+        <xsd:complexType><xsd:sequence>
+          <xsd:element name="resourceId" type="xsd:string"/>
+          <xsd:element name="capacity" type="xsd:int"/>
+          <xsd:element name="available" type="xsd:int"/>
+        </xsd:sequence></xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="GetAvailabilityIn"><wsdl:part name="parameters" element="tns:GetAvailability"/></wsdl:message>
+  <wsdl:message name="GetAvailabilityOut"><wsdl:part name="parameters" element="tns:GetAvailabilityResponse"/></wsdl:message>
+  <wsdl:portType name="RentalPortType">
+    <wsdl:operation name="GetAvailability">
+      <wsdl:input message="tns:GetAvailabilityIn"/>
+      <wsdl:output message="tns:GetAvailabilityOut"/>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RentalBinding" type="tns:RentalPortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="GetAvailability">
+      <soap:operation soapAction="http://scm4119.example.com/rental/GetAvailability"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RentalService">
+    <wsdl:port name="RentalPort" binding="tns:RentalBinding">
+      <soap:address location="http://localhost:5001/soap"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
