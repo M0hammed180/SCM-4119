@@ -1,0 +1,5 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:r="http://scm4119.example.com/rental">
+  <soapenv:Body>
+    <r:GetAvailability><r:resourceId>9999-X</r:resourceId></r:GetAvailability>
+  </soapenv:Body>
+</soapenv:Envelope>

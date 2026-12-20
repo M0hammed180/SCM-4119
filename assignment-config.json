@@ -1,0 +1,16 @@
+{
+  "assignmentNumber": 4119,
+  "project": "Equipment: Rental / Rental credits",
+  "initialCapacity": 4139,
+  "resources": [
+    { "id": "4119-R1", "capacity": 4139 },
+    { "id": "4119-R2", "capacity": 4144 },
+    { "id": "4119-R3", "capacity": 4149 }
+  ],
+  "businessRule": {
+    "creditsFormula": "quantity x days",
+    "minDays": 1,
+    "maxDays": 4
+  },
+  "namespace": "scm-4119"
+}
