@@ -1,6 +1,7 @@
 #!/bin/bash
 BASE=${BASE:-http://localhost:5001}
 cd "$(dirname "$0")/.."
+[ -n "$JWT_SECRET" ] || { echo "JWT_SECRET not set: run source ~/.scm-secret"; exit 1; }
 mkdir -p evidence docs
 ADMIN=$(python3 tools/make_token.py admin)
 USERT=$(python3 tools/make_token.py user)
